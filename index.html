@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Spectral Painter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Audio Spectral Painter</h1>
+      <p>Paint notes on a timeline grid, then synthesize and visualize the spectrum in real time.</p>
+    </header>
+
+    <section class="layout">
+      <div class="studio-card">
+        <div class="toolbar">
+          <button id="playBtn">Play</button>
+          <button id="stopBtn">Stop</button>
+          <button id="randomBtn">Random Pattern</button>
+          <button id="clearBtn">Clear Pattern</button>
+        </div>
+
+        <canvas id="pianoRoll" width="980" height="420"></canvas>
+        <canvas id="spectrum" width="980" height="220"></canvas>
+      </div>
+
+      <aside class="panel">
+        <h2>Synthesis Controls</h2>
+        <label>BPM <strong id="bpmValue">112</strong>
+          <input id="bpmRange" type="range" min="60" max="180" step="1" value="112">
+        </label>
+        <label>Decay <strong id="decayValue">0.26</strong>
+          <input id="decayRange" type="range" min="0.05" max="0.6" step="0.01" value="0.26">
+        </label>
+        <label>Brightness <strong id="brightValue">0.58</strong>
+          <input id="brightRange" type="range" min="0.1" max="1.0" step="0.01" value="0.58">
+        </label>
+
+        <h2>Runtime</h2>
+        <div class="stats">
+          <article><span>Status</span><strong id="statusStat">idle</strong></article>
+          <article><span>Step</span><strong id="stepStat">-</strong></article>
+          <article><span>Active Notes</span><strong id="noteStat">0</strong></article>
+          <article><span>Peak Bin</span><strong id="peakStat">-</strong></article>
+        </div>
+
+        <h2>Instructions</h2>
+        <ul>
+          <li>Click/drag on grid to toggle notes.</li>
+          <li>Horizontal axis is time (16 steps).</li>
+          <li>Vertical axis is pitch (low bottom, high top).</li>
+          <li>Playback and FFT are generated in-browser.</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
